@@ -1,6 +1,6 @@
 @props(['note'])
 
-<a href='/notes/{{ $note->id }}' class="group/note-card bg-accent/30 px-6 py-5 rounded-lg flex flex-col gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
+<a href='/notes/{{ $note->id }}' class="group/note-card bg-accent/30 px-6 py-5 rounded-lg flex flex-col w-full gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
     {{-- edit button --}}
     <x-ui.button variant="ghost" size="icon-sm" class="absolute top-4 right-4">
         <x-icons.ellipsis />

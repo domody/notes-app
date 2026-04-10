@@ -8,10 +8,7 @@
                 </a>
                 <p class="text-muted-foreground text-sm">{{ $note->updated_at }}</p>
             </div>
-            <h1 class="text-2xl font-semibold">{{ $note->title }}</h1>
         </div>
-        <p class="whitespace-pre-wrap text-muted-foreground">
-            {{ $note->body }}
-        </p>
+        <x-note.note-editor :note="$note" />
     </div>
 </x-layout.app-shell>

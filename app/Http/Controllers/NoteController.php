@@ -54,6 +54,10 @@ class NoteController extends Controller
 
         $note->update($validated);
 
+        if ($request->wantsJson()) {
+            return response()->json(['message' => 'Note updated.']);
+        }
+
         return redirect()->route('notes.show', $note)->with('success', 'Note updated.');
     }
 

@@ -13,4 +13,54 @@ class NoteController extends Controller
             'notes' => Note::get()
         ]);
     }
+
+    public function create()
+    {
+        return view('notes.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'body' => 'nullable|string',
+        ]);
+
+        $note = Note::create($validated);
+
+        return redirect()->route('notes.show', $note)->with('success', 'Note created.');
+    }
+
+    public function show(Note $note)
+    {
+        return view('notes.show', [
+            'note' => $note->load('tags'),
+        ]);
+    }
+
+    public function edit(Note $note)
+    {
+        return view('notes.edit', [
+            'note' => $note,
+        ]);
+    }
+
+    public function update(Request $request, Note $note)
+    {
+        $validated = $request->validate([
+            'title' => 'sometimes|string|max:255',
+            'body' => 'sometimes|nullable|string',
+        ]);
+
+        $note->update($validated);
+
+        return redirect()->route('notes.show', $note)->with('success', 'Note updated.');
+    }
+
+    public function destroy(Note $note)
+    {
+        $note->delete();
+
+        return redirect()->route('home')->with('success', 'Note deleted.');
+    }
 }

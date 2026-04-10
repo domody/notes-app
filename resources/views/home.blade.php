@@ -1,5 +1,5 @@
 <x-layout.app-shell title="Dashboard">
-    <div class="flex-1 w-full mx-auto min-h-screen flex flex-col py-16 gap-8 px-4">
+    <div class="flex-1 w-full min-h-screen flex flex-col py-16 gap-8 px-4">
         <div class="flex flex-col gap-2">
             <h1 class="text-4xl font-semibold">All Notes</h1>
             <p class="text-muted-foreground">All {{ $notes->count() }} of your notes are stored below.</p>

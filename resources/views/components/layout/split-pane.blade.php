@@ -4,7 +4,7 @@
 
     {{-- note sidebar --}}
     @if(request()->is('notes*'))
-        <div class="w-80 h-screen border-r bg-blue-500"></div>
+        <x-note.note-panel />
     @endif
     
     {{-- content --}}

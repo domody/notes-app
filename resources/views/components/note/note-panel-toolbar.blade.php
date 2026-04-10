@@ -1,0 +1,6 @@
+<div class="h-14 border-b p-4 w-full flex items-center justify-between gap-2">
+    <div class="h-8 rounded border flex-1"></div>
+    <x-ui.button size="icon">
+        <x-icons.plus />
+    </x-ui.button>
+</div>

@@ -1,14 +1,9 @@
 @props(['note'])
 
-<a href='/notes/{{ $note->id }}' class="group/note-card bg-accent/30 px-6 py-5 rounded-lg flex flex-col w-full gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
-    {{-- edit button --}}
-    <x-ui.button variant="ghost" size="icon-sm" class="absolute top-4 right-4">
-        <x-icons.ellipsis />
-    </x-ui.button>
-
+<a href='/notes/{{ $note->id }}' class="group/note-card bg-accent/15 px-6 py-5 rounded-lg flex flex-col w-full gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
     {{-- title & desc --}}
     <div class="flex flex-col w-full">
-        <h2 class="group-hover/note-card:underline text-lg font-semibold line-clamp-1 max-w-3/4">{{ $note->title }}</h2>
+        <h2 class="group-hover/note-card:underline text-lg font-semibold line-clamp-1 max-w-full">{{ $note->title }}</h2>
         <p class="text-xs text-muted-foreground mb-3">
             {{ $note->updated_at->diffForHumans() }}
         </p>

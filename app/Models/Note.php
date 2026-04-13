@@ -18,7 +18,7 @@ class Note extends Model
     protected function body(): Attribute
     {
         return Attribute::make(
-            get: fn (string $value) => trim($value),
+            get: fn (?string $value) => trim($value ?? ''),
         );
     }
 

@@ -6,8 +6,12 @@
             <x-icons.tag />
             Edit tags
         </x-ui.button>
-        <x-ui.button size="icon" variant="destructive">
-            <x-icons.trash />
-        </x-ui.button>
+        <form action="{{ route('notes.destroy', $note) }}" method="POST">
+            @csrf
+            @method('DELETE')
+            <x-ui.button type="submit" size="icon" variant="destructive" onclick="return confirm('Are you sure you want to delete this note?')">
+                <x-icons.trash />
+            </x-ui.button>
+        </form>
     @endif
 </div>

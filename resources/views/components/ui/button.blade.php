@@ -2,6 +2,7 @@
     'variant' => 'default',
     'size' => 'default',
     'class' => '',
+    'type' => 'button',
 ])
 
 @php
@@ -31,6 +32,6 @@
     $sizeClasses = $sizes[$size] ?? $sizes['default'];
 @endphp
 
-<button type="button" {{ $attributes->merge(['class' => $base . ' ' . $variantClasses . ' ' . $sizeClasses . ' ' . $class]) }}>
+<button type="{{ $type }}" {{ $attributes->merge(['class' => $base . ' ' . $variantClasses . ' ' . $sizeClasses . ' ' . $class]) }}>
     {{ $slot }}
 </button>

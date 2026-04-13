@@ -6,7 +6,7 @@
                     <x-icons.chevron-left class="size-3.5" />
                     Back to all notes
                 </a>
-                <p class="text-muted-foreground text-sm">{{ $note->updated_at }}</p>
+                <p id="save-status" class="text-muted-foreground text-sm">Last saved {{ $note->updated_at }}</p>
             </div>
         </div>
         <x-note.note-editor :note="$note" />

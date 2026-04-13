@@ -16,7 +16,7 @@ class NotePanel extends Component
      */
     public function __construct()
     {
-        $this->notes = Note::get();
+        $this->notes = Note::latest('updated_at')->get();
     }
 
     /** 

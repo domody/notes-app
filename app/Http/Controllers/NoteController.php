@@ -10,7 +10,7 @@ class NoteController extends Controller
     public function index()
     {
         return view('home', [
-            'notes' => Note::get()
+            'notes' => Note::latest('updated_at')->get()
         ]);
     }
 
@@ -28,7 +28,7 @@ class NoteController extends Controller
 
         $note = Note::create($validated);
 
-        return redirect()->route('notes.show', $note)->with('success', 'Note created.');
+        return response()->json($note);
     }
 
     public function show(Note $note)
@@ -55,7 +55,10 @@ class NoteController extends Controller
         $note->update($validated);
 
         if ($request->wantsJson()) {
-            return response()->json(['message' => 'Note updated.']);
+            return response()->json([
+                'message' => 'Note updated.',
+                'updated_at' => $note->updated_at->toDateTimeString(),
+            ]);
         }
 
         return redirect()->route('notes.show', $note)->with('success', 'Note updated.');

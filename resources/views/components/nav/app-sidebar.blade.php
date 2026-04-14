@@ -8,7 +8,7 @@
 <div class="w-14 h-screen border-r flex flex-col items-center justify-start gap-3">
     <div class="h-14 w-full border-b flex items-center justify-center">
         <x-ui.button variant="secondary" size="icon">
-
+            <x-icons.notepad />
         </x-ui.button>
     </div>
     <x-nav.nav-section>

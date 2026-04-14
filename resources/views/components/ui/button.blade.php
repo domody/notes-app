@@ -3,6 +3,7 @@
     'size' => 'default',
     'class' => '',
     'type' => 'button',
+    'href' => null,
 ])
 
 @php
@@ -32,6 +33,12 @@
     $sizeClasses = $sizes[$size] ?? $sizes['default'];
 @endphp
 
+@if($href)
+<a href="{{ $href }}" {{ $attributes->merge(['class' => $base . ' ' . $variantClasses . ' ' . $sizeClasses . ' ' . $class]) }}>
+    {{ $slot }}
+</a>
+@else
 <button type="{{ $type }}" {{ $attributes->merge(['class' => $base . ' ' . $variantClasses . ' ' . $sizeClasses . ' ' . $class]) }}>
     {{ $slot }}
 </button>
+@endif

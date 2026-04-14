@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Note;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class NoteController extends Controller
@@ -35,6 +36,22 @@ class NoteController extends Controller
     {
         return view('notes.show', [
             'note' => $note->load('tags'),
+            'allTags' => Tag::orderBy('name')->get(),
+        ]);
+    }
+
+    public function syncTags(Request $request, Note $note)
+    {
+        $validated = $request->validate([
+            'tag_ids' => 'present|array',
+            'tag_ids.*' => 'integer|exists:tags,id',
+        ]);
+
+        $note->tags()->sync($validated['tag_ids']);
+
+        return response()->json([
+            'message' => 'Tags synced.',
+            'tags' => $note->tags()->get(),
         ]);
     }
 

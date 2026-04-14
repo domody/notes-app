@@ -2,7 +2,7 @@
 
 <div class="h-14 border-b px-3 w-full flex items-center justify-end gap-2">
     @if ($note)
-        <x-ui.button size="" variant="outline">
+        <x-ui.button id="edit-tags-btn" size="" variant="outline" aria-expanded="false">
             <x-icons.tag />
             Edit tags
         </x-ui.button>

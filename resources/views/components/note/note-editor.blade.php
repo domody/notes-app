@@ -24,6 +24,7 @@
         let noteId = @json($note?->id);
         let debounceTimer = null;
         let isSaving = false;
+        let isDirty = false;
 
         function hasContent() {
             return titleInput.value.trim() !== '' || bodyInput.value.trim() !== '';
@@ -86,6 +87,7 @@
             try {
                 const data = noteId === null ? await createNote() : await updateNote();
                 saveStatus.textContent = `Last saved ${data.updated_at}`;
+                isDirty = false;
             } catch (e) {
                 console.error('Save error:', e);
                 saveStatus.textContent = 'Failed to save';
@@ -97,10 +99,32 @@
         function debounceSave() {
             if (!hasContent()) return;
 
+            isDirty = true;
             clearTimeout(debounceTimer);
             saveStatus.textContent = 'Saving...';
             debounceTimer = setTimeout(saveNote, 1500);
         }
+
+        window.addEventListener('beforeunload', function () {
+            if (!isDirty || !hasContent()) return;
+
+            const url = noteId === null ? '/notes' : `/notes/${noteId}`;
+            const method = noteId === null ? 'POST' : 'PATCH';
+
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({
+                    title: titleInput.value,
+                    body: bodyInput.value,
+                }),
+                keepalive: true,
+            });
+        });
 
         titleInput.addEventListener('input', debounceSave);
         bodyInput.addEventListener('input', debounceSave);

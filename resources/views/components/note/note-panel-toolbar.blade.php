@@ -27,7 +27,6 @@
             });
 
             if (noResults) {
-                console.log('None')
                 noResults.classList.toggle('hidden', query === '' || visibleCount > 0);
             }
         });

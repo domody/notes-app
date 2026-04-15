@@ -31,8 +31,6 @@
         }
 
         async function createNote() {
-            console.log('Title', titleInput.value)
-            console.log('Body', bodyInput.value)
 
             const response = await fetch('/notes', {
                 method: 'POST',

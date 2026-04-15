@@ -7,9 +7,6 @@
 
         <div class="grid grid-cols-4 gap-4">
             {{-- new note --}}
-            {{-- <a href='#' class="group/new-card bg-accent/30 px-6 py-5 rounded-lg flex justify-center items-center gap-4 cursor-default hover:bg-accent/50 transition-colors relative border border-dashed [&_svg]:size-5 [&_svg]:text-muted-foreground [&_svg]:group-hover/new-card:text-foreground">
-                <x-icons.plus />
-            </a> --}}
             {{-- users notes --}}
             @foreach ($notes as $note)
                 <x-note.note-card :note="$note" />

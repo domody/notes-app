@@ -4,6 +4,8 @@ A simple note-taking app with tagging and search. Write notes, organise them wit
 
 ---
 
+> Note: Authentication is intentionally omitted (see url-shortner or job-lister for auth implementation with Fortify). This project focuses on the note-taking UX with real-time auto save, tag management, and client-side search.
+
 ## Getting Started
 
 ### Requirements
@@ -65,9 +67,9 @@ Log in at `/login` to access the dashboard where you can create and manage your 
 
 ## Features
 
-- Auth
 - Create, edit, and delete notes with a title and body
 - Create tags, with a label and color, and attach or remove them from any note
 - Search across notes by title or body content
 - Filter notes by tag
 - Seeded demo data so the app is populated and ready to explore on first run
+

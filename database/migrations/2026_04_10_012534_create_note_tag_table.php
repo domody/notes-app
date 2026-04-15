@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('note_id')->constrained()->cascadeOnDelete();
             $table->foreignId('tag_id')->constrained()->cascadeOnDelete();
+            $table->unique(['note_id', 'tag_id']);
             $table->timestamps();
         });
     }

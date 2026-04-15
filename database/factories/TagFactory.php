@@ -14,7 +14,6 @@ class TagFactory extends Factory
     {
         return [
             'name' => fake()->unique()->word(),
-            'slug' => fn (array $attributes) => str($attributes['name'])->slug(),
             'color' => fake()->randomElement(['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose', 'neutral']),
         ];
     }

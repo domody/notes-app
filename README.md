@@ -54,17 +54,6 @@ Once set up, serve the app however you prefer: Laravel Herd, `php artisan serve`
 
 ---
 
-## Default Account
-
-| Field    | Value            |
-| -------- | ---------------- |
-| Email    | test@example.com |
-| Password | password         |
-
-Log in at `/login` to access the dashboard where you can create and manage your notes.
-
----
-
 ## Features
 
 - Create, edit, and delete notes with a title and body

@@ -342,11 +342,16 @@
 
     window.addEventListener('beforeunload', () => {
         if (isDirty) {
-            const formData = new FormData();
-            formData.append('_method', 'PATCH');
-            formData.append('_token', csrfToken);
-            activeTags.forEach(t => formData.append('tag_ids[]', t.id));
-            navigator.sendBeacon(`/notes/${noteId}/tags`, formData);
+            fetch(`/notes/${noteId}/tags`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify({ tag_ids: activeTags.map(t => t.id) }),
+                keepalive: true,
+            });
         }
     });
 })();

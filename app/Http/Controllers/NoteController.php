@@ -11,7 +11,7 @@ class NoteController extends Controller
     public function index()
     {
         return view('home', [
-            'notes' => Note::latest('updated_at')->get()
+            'notes' => Note::with('tags')->latest('updated_at')->get()
         ]);
     }
 
@@ -23,7 +23,7 @@ class NoteController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'body' => 'nullable|string',
         ]);
 

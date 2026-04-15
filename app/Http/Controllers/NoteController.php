@@ -55,13 +55,6 @@ class NoteController extends Controller
         ]);
     }
 
-    public function edit(Note $note)
-    {
-        return view('notes.edit', [
-            'note' => $note,
-        ]);
-    }
-
     public function update(Request $request, Note $note)
     {
         $validated = $request->validate([

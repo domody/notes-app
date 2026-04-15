@@ -1,6 +1,6 @@
 @props(['note'])
 
-<a href='/notes/{{ $note->id }}' data-title="{{ strtolower($note->title) }}" data-body="{{ strtolower($note->body) }}" class="group/note-card bg-accent/15 px-6 py-5 rounded-lg flex flex-col w-full gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
+<a href='{{ route('notes.show', $note) }}' data-title="{{ strtolower($note->title) }}" data-body="{{ strtolower($note->body) }}" class="group/note-card bg-accent/15 px-6 py-5 rounded-lg flex flex-col w-full gap-4 cursor-default hover:bg-accent/50 transition-colors relative">
     {{-- title & desc --}}
     <div class="flex flex-col w-full">
         <h2 class="group-hover/note-card:underline text-lg font-semibold line-clamp-1 max-w-full">{{ $note->title }}</h2>
